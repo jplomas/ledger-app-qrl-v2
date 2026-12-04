@@ -1,4 +1,4 @@
-FROM ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder-lite@sha256:59818aebd5ec41635c8c33533a29aec39e7936e3a5b3ed89bdbf5ba316b188c9 AS LITE_BUILDER
+FROM ghcr.io/ledgerhq/ledger-app-builder/ledger-app-builder-lite@sha256:cb71385f41516fe6c06ef3487f65fe98beccc3d362c4eadb52ffc4dc33725f54 AS LITE_BUILDER
 
 # Base image with clang toolchain
 FROM gcr.io/oss-fuzz-base/base-builder@sha256:8954f7ece3f9e0731a748ffd91ee966bc032b3340725e773aef3d7e82eb5d8b6
