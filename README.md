@@ -32,17 +32,24 @@ Substitute `$NANOX_SDK`, `$STAX_SDK`, or `$FLEX_SDK` for the other targets.
 ## Test
 
 Functional tests run with [Ragger](https://github.com/LedgerHQ/ragger) on
-Speculos. The dev-tools image needs the test dependencies added once:
+Speculos. After building the app, run the tests from the repository root
+using the dev-tools image's Python virtual environment.
 
 ```sh
-docker run --rm -v "$PWD:/app" -w /app/tests <image-with-test-deps> \
-    pytest --device nanosp
+docker run --rm -v "$PWD:/app" -w /app/tests \
+    ghcr.io/ledgerhq/ledger-app-builder/ledger-app-dev-tools:latest \
+    bash -ec 'source /opt/venv/bin/activate
+              pip install -r requirements.txt
+              pytest --device nanosp'
 ```
 
-(Add the packages from `tests/requirements.txt` to the dev-tools image's
-`/opt/venv` once with `pip install -r tests/requirements.txt`.)
+For repeated runs, install the requirements in `/opt/venv` when building
+your own image and omit the `pip install` line.
 
-Screen snapshots regenerate with `--golden_run` after intentional UI changes.
+The Flex address review snapshots use Ledger SDK v27.5.1, which shows
+the confirmation controls on a separate page. If a snapshot differs,
+check the SDK version used to build the app before regenerating snapshots
+with `--golden_run`.
 
 ### End-to-end devnet test
 
